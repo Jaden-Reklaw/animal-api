@@ -18,7 +18,13 @@ export class LambdaStack extends Stack {
     constructor(scope: Construct, id: string, props: LambdaStackProps) {
         super(scope, id, props);
 
-        // Define your Lambda function here
+        /**
+         * Create a Lambda function for handling animal-related API requests. 
+         * The function is defined using NodejsFunction, which allows us to write the 
+         * function code in TypeScript and have it automatically transpiled. 
+         * The function has access to the DynamoDB table through environment variables 
+         * and is granted permissions to perform necessary operations on the table.
+         */
         const animalsLambda = new NodejsFunction(this, 'AnimalsLambda', {
             runtime: Runtime.NODEJS_22_X,
             handler: 'handler',
@@ -28,6 +34,10 @@ export class LambdaStack extends Stack {
             }
         });
 
+        /**
+         * Grant the Lambda function permissions to perform necessary operations on the DynamoDB table. 
+         * This includes permissions for PutItem, Scan, GetItem, UpdateItem, and DeleteItem actions on the table.
+         */
         animalsLambda.addToRolePolicy(new PolicyStatement({
             effect: Effect.ALLOW,
             resources: [props.animalsTable.tableArn],
@@ -40,8 +50,7 @@ export class LambdaStack extends Stack {
             ]
         }))
 
-
-
+        // Create a Lambda integration for the API Gateway to connect it with the Lambda function.
         this.animalsLambdaIntegration = new LambdaIntegration(animalsLambda);
     }
 }

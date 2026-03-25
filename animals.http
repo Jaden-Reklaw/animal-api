@@ -1,12 +1,17 @@
-GET https://vwdwtjke27.execute-api.us-east-2.amazonaws.com/prod/animals
+@url = https://vwdwtjke27.execute-api.us-east-2.amazonaws.com/prod/
+
+@token = eyJraWQiOiJwSUM5TE9Xb0ZEeUs2RXhaMmVsTlRGajkwdGY4NmpGYm1JWXhZS21kTHU4PSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiI0MTZiYjUzMC1mMDExLTcwNTMtMjQ1NC1jZjhiMjIwMDk5MDkiLCJjb2duaXRvOmdyb3VwcyI6WyJhZG1pbnMiXSwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLnVzLWVhc3QtMi5hbWF6b25hd3MuY29tXC91cy1lYXN0LTJfcjlaelZjZjhQIiwiY29nbml0bzp1c2VybmFtZSI6ImpvcmRhbi53YWxrZXIudGVzdDEiLCJvcmlnaW5fanRpIjoiN2Y5YTk1YmQtZDc2Mi00Mjg4LWFlMjctYTgxMDdkOTBlY2ZlIiwiYXVkIjoiNWoyajBuMGd2Zzc2dDRicTJvazhxcWlwdm8iLCJldmVudF9pZCI6ImVlZDNkZmIyLTY4NmMtNGUwMC04ZWZhLTRiNmEwNDU3OTAzNSIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNzc0NDA4Mjc1LCJleHAiOjE3NzQ0MTE4NzUsImlhdCI6MTc3NDQwODI3NSwianRpIjoiYTYzODI5YWUtYmQ5ZS00OTZjLWFiZDQtMzdhMWI0OTM5MzM0IiwiZW1haWwiOiJqd2Fsa2VyMTE3K3Rlc3QxQGdtYWlsLmNvbSJ9.ltOQ493fM9EvIEH6GulcYOCik1ZVoCN44KD-ze0jjOYidyltUIy99ESG9bzfCweIXa715MIDI8772xNLGvG7vhuYlyUPPue7Y9YqePddgK5gg9lPjW-t6z5Tk3PYOEnZ6ZPjJdaGdYxJoYyPmhxk6wZIP87Y0ob2DLjwsUlm8EU-jOL20QsVvwH9KX764m4Xss_fSdfSCLmkUPZ_fg5fa6BZvcPtJU2tALCX7h48xcc9FOS7sLf89w3AMqVLXgxDddU8MJpr2z82arlIedmze_ydGbL3M4MtGMZ2bZUIYHHAepiPh0QI6vm78vsxu_ArRYocmv-VqgYaDMNRPAuvqQ
+
+GET {{url}}/animals
+Authorization: {{token}}
 ###
 
 
-GET https://vwdwtjke27.execute-api.us-east-2.amazonaws.com/prod/animals?id=5B2D5741-EA68-4B88-B44E-560398E5D6AF
+GET {{url}}/animals?id=5B2D5741-EA68-4B88-B44E-560398E5D6AF
 ###
 
 
-POST https://vwdwtjke27.execute-api.us-east-2.amazonaws.com/prod/animals
+POST {{url}}/animals
 content-type: application/json
 
 {
@@ -16,7 +21,7 @@ content-type: application/json
 ###
 
 
-PUT https://vwdwtjke27.execute-api.us-east-2.amazonaws.com/prod/animals?id=F21EADC8-FE69-4A49-BD31-B04766D971C6
+PUT {{url}}/animals?id=F21EADC8-FE69-4A49-BD31-B04766D971C6
 content-type: application/json
 
 {
@@ -26,5 +31,6 @@ content-type: application/json
 ###
 
 
-DELETE https://vwdwtjke27.execute-api.us-east-2.amazonaws.com/prod/animals?id=e3f1a82b-06cd-471b-ba63-d407e0d10938
+DELETE {{url}}/animals?id=5B2D5741-EA68-4B88-B44E-560398E5D6AF
+Authorization: {{token}}
 ###

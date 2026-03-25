@@ -10,6 +10,7 @@ import {
 import { validateAsAnimal } from "../../validators/validator";
 import { parseJSON } from "../../utils/parseUtil";
 import { createRandomId } from "../../utils/uuidUtil";
+import { hasAdminGroup } from "../../utils/groupUtil";
 
 export async function postAnimal(event: APIGatewayProxyEvent, ddbClient: DynamoDBDocumentClient): Promise<APIGatewayProxyResult> {
 
@@ -103,6 +104,13 @@ export async function updateAnimal(event: APIGatewayProxyEvent, ddbClient: Dynam
 }
 
 export async function deleteAnimal(event: APIGatewayProxyEvent, ddbClient: DynamoDBDocumentClient): Promise<APIGatewayProxyResult> {
+
+    if (!hasAdminGroup(event)) {
+        return {
+            statusCode: 401,
+            body: JSON.stringify('Unauthorized: You do not have permission to delete animals.')
+        }
+    }
 
     if (event.queryStringParameters && ('id' in event.queryStringParameters)) {
         const animalId = event.queryStringParameters['id'];
