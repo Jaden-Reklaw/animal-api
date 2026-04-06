@@ -4,6 +4,7 @@ import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
 import { getAnimals, getAnimal, postAnimal, updateAnimal, deleteAnimal } from "./data";
 import { JSONError, MissingFieldError } from "../../errors/error";
+import { addCorsHeader } from "../../utils/corUtil";
 
 const ddbClient = new DynamoDBClient({});
 const ddbDocClient = DynamoDBDocumentClient.from(ddbClient);
@@ -12,26 +13,25 @@ export const handler = async (
     event: APIGatewayProxyEvent,
     context: Context
 ): Promise<APIGatewayProxyResult> => {
+    let response: APIGatewayProxyResult;
+
     try {
-
-        let response: APIGatewayProxyResult;
-
         switch (event.httpMethod) {
             case HttpMethod.GET:
                 if (event.queryStringParameters && 'id' in event.queryStringParameters)
                     response = await getAnimal(event, ddbDocClient);
                 else
                     response = await getAnimals(ddbDocClient);
-                return response;
+                break;
             case HttpMethod.POST:
                 response = await postAnimal(event, ddbDocClient);
-                return response;
+                break;
             case HttpMethod.PUT:
                 response = await updateAnimal(event, ddbDocClient);
-                return response;
+                break;
             case HttpMethod.DELETE:
                 response = await deleteAnimal(event, ddbDocClient);
-                return response
+                break;
             default:
                 response = {
                     statusCode: 400,
@@ -39,28 +39,29 @@ export const handler = async (
                 };
                 break;
         }
-
-        return response;
     } catch (error) {
         console.error("Error handling request:", error);
         if (error instanceof MissingFieldError) {
-            return {
+            response = {
                 statusCode: 400,
                 body: JSON.stringify({ message: error.message }),
             };
-        }
-        if (error instanceof JSONError) {
-            return {
+        } else if (error instanceof JSONError) {
+            response = {
                 statusCode: 400,
                 body: JSON.stringify({ message: error.message }),
             };
+        } else {
+            response = {
+                statusCode: 500,
+                body: JSON.stringify({ message: error.message }),
+            };
         }
-        return {
-            statusCode: 500,
-            body: JSON.stringify({ message: error.message }),
-        };
     } finally {
         console.log("Request processing completed.");
     }
+
+    addCorsHeader(response!);
+    return response!;
 
 }
